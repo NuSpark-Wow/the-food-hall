@@ -34,7 +34,7 @@
     var title = reason === "budget" ? "You've reached this month's limit" : reason === "preview" ? "This is a members feature" : "You've used your tries";
     var text = reason === "budget"
       ? "Your membership has hit its monthly usage limit. It resets at the start of next month. Questions? Contact us at nusparklearnwow.com/support."
-      : "Join LearnWow to unlock all 40+ experiences. 7-day trial, then $29.99/month. Cancel anytime.";
+      : "Join LearnWow to unlock all 50+ experiences. 7-day trial, then $29.99/month. Cancel anytime.";
     var box = document.createElement("div");
     box.setAttribute("style", "position:fixed;inset:0;z-index:2147483647;background:rgba(10,25,60,.72);display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif");
     var btn = "display:inline-block;margin:6px;padding:14px 28px;border-radius:40px;font-weight:800;font-size:17px;text-decoration:none;";
@@ -67,7 +67,7 @@
       nudged = true;
       var n = document.createElement("div");
       n.setAttribute("style", "position:fixed;left:12px;bottom:58px;z-index:2147483646;max-width:300px;background:#fff;color:#123166;border-radius:14px;padding:12px 14px;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 10px 26px rgba(0,0,0,.3);border-top:4px solid #F2B33D");
-      n.innerHTML = '<b>One try left!</b><br>Members get every one of the 40+ experiences, with no limits. Start with a 7-day trial and cancel anytime.<div style="margin-top:8px"><a target="_top" href="' + JOIN + '" style="background:#F2B33D;color:#123166;font-weight:800;padding:7px 14px;border-radius:999px;text-decoration:none">See membership</a> <button type="button" style="background:none;border:0;color:#123166;text-decoration:underline;cursor:pointer;font-size:13px">Got it</button></div>';
+      n.innerHTML = '<b>One try left!</b><br>Members get every one of the 50+ experiences, with no limits. Start with a 7-day trial and cancel anytime.<div style="margin-top:8px"><a target="_top" href="' + JOIN + '" style="background:#F2B33D;color:#123166;font-weight:800;padding:7px 14px;border-radius:999px;text-decoration:none">See membership</a> <button type="button" style="background:none;border:0;color:#123166;text-decoration:underline;cursor:pointer;font-size:13px">Got it</button></div>';
       n.querySelector("button").onclick = function () { n.remove(); };
       (document.body || document.documentElement).appendChild(n);
       setTimeout(function () { if (n.parentNode) n.remove(); }, 15000);
@@ -191,6 +191,50 @@ a{color:#a8341d}
 .photo img{width:100%;display:block;max-height:300px;object-fit:cover}
 .photo figcaption{font-size:12px;color:var(--soft);padding:5px 8px}
 @media(max-width:620px){.photo{float:none;width:100%;margin:0 0 14px}}
+/* moving hourglass (Learn...Wow! waiting indicator) */
+.hg{display:inline-block;width:34px;height:48px;position:relative;animation:hgflip 2.4s ease-in-out infinite;flex:none}
+.hg:before,.hg:after{content:"";position:absolute;left:0;width:34px;height:22px;border:3px solid #3f5a49;box-sizing:border-box}
+.hg:before{top:0;border-radius:4px 4px 50% 50%/4px 4px 100% 100%;background:linear-gradient(#d9482b,#d9482b) center bottom/100% 0 no-repeat;animation:hgdrain 2.4s linear infinite}
+.hg:after{bottom:0;border-radius:50% 50% 4px 4px/100% 100% 4px 4px;background:linear-gradient(#d9482b,#d9482b) center bottom/100% 0 no-repeat;animation:hgfill 2.4s linear infinite}
+.loading.small .hg{transform:scale(.75);animation-name:hgflipsm}
+.hg-sm{transform:scale(.5);margin:-12px -8px;animation-name:hgflipxs}
+@keyframes hgdrain{0%{background-size:100% 70%}80%,100%{background-size:100% 0}}
+@keyframes hgfill{0%{background-size:100% 0}80%,100%{background-size:100% 70%}}
+@keyframes hgflip{0%,80%{transform:rotate(0)}100%{transform:rotate(180deg)}}
+@keyframes hgflipsm{0%,80%{transform:scale(.75) rotate(0)}100%{transform:scale(.75) rotate(180deg)}}
+@keyframes hgflipxs{0%,80%{transform:scale(.5) rotate(0)}100%{transform:scale(.5) rotate(180deg)}}
+/* realistic AI image under each step photo */
+.photo .ph img.on{cursor:zoom-in}
+.ai-area{padding:0 10px 10px}
+.ai-btn{display:block;width:100%;border:2px solid #d9482b;background:#fff;color:#d9482b;border-radius:999px;padding:9px 12px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;min-height:42px}
+.ai-btn:hover{background:#eef5fc}
+.ai-wait{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13.5px;font-weight:700;padding:6px 2px}
+.ai-pic img{width:100%;border-radius:10px;display:block;cursor:zoom-in;margin-top:4px}
+.ai-label{font-size:12px;color:#b45309;font-weight:800;margin:6px 0}
+.ai-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ai-dl{border:1px solid #c9d2db;background:#f4f7fa;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.ai-tweak{margin-top:8px}
+.ai-tweak label{display:block;font-size:12.5px;font-weight:800;color:var(--steel);margin-bottom:4px}
+.ai-trow{display:flex;gap:6px}
+.ai-trow input{flex:1;min-width:0;border:1px solid #c9d2db;border-radius:9px;padding:8px 9px;font:inherit;font-size:16px;outline:none}
+.ai-trow input:focus{border-color:#d9482b}
+.ai-trow button{flex:none;border:0;border-radius:9px;background:#d9482b;color:#fff;font-weight:800;padding:0 12px;cursor:pointer}
+.ai-trow button:disabled{opacity:.5}
+.ai-hint{font-size:11.5px;color:var(--soft);margin-top:4px}
+.ai-note{font-size:12.5px;color:#9a3412;margin-top:6px}
+/* tap to enlarge: opens right where the picture is */
+.lwlb{position:absolute;left:0;right:0;top:0;background:rgba(10,16,24,.93);display:none;z-index:99999;padding:0 12px}
+.lwlb-in{position:relative;max-width:1100px;margin:0 auto;padding:52px 0 24px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lwlb img{width:100%;height:auto;border-radius:10px;background:#fff}
+.lwlb .x{position:absolute;top:4px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:30px;cursor:pointer;line-height:1}
+.lwlb .lbl{color:#3f5a49;font-size:13px;font-weight:700}
+.lwlb .dl{border:1px solid #3f5a49;background:transparent;color:#3f5a49;border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer}
+.lwlb .hide,.ai-area .hide{display:none !important}
+@media print{.ai-btn,.ai-tweak,.ai-dl,.lwlb{display:none !important}}
+.photo .ai-area{padding:8px}
+.photo img{cursor:zoom-in}
+.hide{display:none !important}
+
 .box{clear:both;border-radius:14px;padding:14px 16px;margin:16px 0}
 .box.taste{background:#fff4ec;border:2px solid #f3c7a6}.taste .tw{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.taste svg{width:230px;max-width:100%;flex:none}.taste .tx{flex:1;min-width:200px}.taste ul{margin:6px 0 0;padding-left:18px}
 .box b.t{display:block;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px}
@@ -314,6 +358,7 @@ footer p{margin:6px 0}
   <p>The Food Hall is part of <a href="https://nusparklearnwow.com" target="_blank" rel="noopener">NuSparkLearnWow.com</a> from NuSpark Publishing.</p>
 </footer>
 
+<div class="lwlb" id="lwlb"><div class="lwlb-in" id="lwlbIn"><button class="x" aria-label="Close" id="lwlbX">&times;</button><img id="lwlbImg" alt=""><div class="lbl hide" id="lwlbLbl">AI illustration, not a real photo</div><button class="dl hide" id="lwlbDl">&#11015; Download Picture</button></div></div>
 <script>
 /* ---------- data ---------- */
 const STALLS = [
@@ -372,6 +417,84 @@ async function api(body){
   return cleanAI(j);
 }
 
+/* ---------- "See a Realistic AI Image" (Gemini, made only when tapped, kept for this visit only) ---------- */
+let aiName = "";
+const aiMem = {};
+function aiArea(desc){
+  const key = desc.slice(0, 300);
+  const box = el("div", { class: "ai-area" });
+  const btn = el("button", { class: "ai-btn", type: "button", text: "✨ See a Realistic AI Image" });
+  const wait = el("div", { class: "ai-wait hide" }, el("span", { class: "hg hg-sm", "aria-hidden": "true" }), el("span", { text: "Making a realistic picture (about 30 seconds)…" }));
+  const note = el("div", { class: "ai-note hide" });
+  const pic = el("div", { class: "ai-pic hide" });
+  box.append(btn, wait, pic, note);
+  let cur = null, tweaks = 0;
+  const show = d => {
+    cur = d; pic.innerHTML = "";
+    const im = el("img", { src: "data:" + d.type + ";base64," + d.data, alt: "AI illustration", title: "Tap to see it bigger" });
+    im.addEventListener("click", () => openBig(im, cur));
+    const input = el("input", { type: "text", maxlength: "200", autocomplete: "off", "aria-label": "Change the picture" });
+    const go = el("button", { type: "button", text: "Update" });
+    const tweak = async () => {
+      const change = input.value.trim(); if (!change) return;
+      if (tweaks >= 4) { note.textContent = "That's the most changes for one picture."; note.classList.remove("hide"); return; }
+      go.disabled = true; note.classList.add("hide"); wait.classList.remove("hide");
+      try { const d2 = await callAi({ prompt: desc, edit: cur, change }); tweaks++; aiMem[key] = d2; show(d2); }
+      catch(e){ note.textContent = e.message; note.classList.remove("hide"); go.disabled = false; }
+      wait.classList.add("hide");
+    };
+    go.onclick = tweak; input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); tweak(); } });
+    pic.append(im, el("div", { class: "ai-label", text: "AI illustration, not a real photo" }),
+      el("div", { class: "ai-row" }, el("button", { class: "ai-dl", type: "button", text: "⬇ Download Picture", onclick: () => downloadPic(cur) })),
+      el("div", { class: "ai-tweak" }, el("label", { text: "Change the picture?" }), el("div", { class: "ai-trow" }, input, go),
+        el("div", { class: "ai-hint", text: "Examples: show it from above · zoom in closer · serve it on a plate" })));
+    pic.classList.remove("hide"); btn.classList.add("hide");
+  };
+  if (aiMem[key]) show(aiMem[key]);
+  btn.onclick = async () => {
+    btn.classList.add("hide"); note.classList.add("hide"); wait.classList.remove("hide");
+    try { const d = await callAi({ prompt: desc }); aiMem[key] = d; show(d); }
+    catch(e){ note.textContent = e.message; note.classList.remove("hide"); btn.textContent = "✨ Try the Realistic AI Image again"; btn.classList.remove("hide"); }
+    wait.classList.add("hide");
+  };
+  return box;
+}
+async function callAi(body){
+  const r = await fetch("/api/aiimage", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.data) throw new Error(d.error || d.message || "The picture couldn't be made this time.");
+  return { type: d.type, data: d.data };
+}
+function downloadPic(d){
+  if (!d) return;
+  const bytes = Uint8Array.from(atob(d.data), c => c.charCodeAt(0));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([bytes], { type: d.type }));
+  const name = aiName || "the-food-hall";
+  a.download = String(name).replace(/[^a-z0-9 _-]+/gi, "").trim().replace(/\s+/g, "-").toLowerCase().slice(0, 50) + "-ai-image." + (d.type.indexOf("jpeg") > -1 ? "jpg" : "png");
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+/* tap any picture to see it bigger (opens where the picture is) */
+let bigPic = null;
+function openBig(imgEl, aiData){
+  const lb = document.getElementById("lwlb"); if (!lb || !imgEl.src) return;
+  bigPic = aiData;
+  document.getElementById("lwlbImg").src = imgEl.src;
+  document.getElementById("lwlbLbl").classList.toggle("hide", !aiData);
+  document.getElementById("lwlbDl").classList.toggle("hide", !aiData);
+  const top = imgEl.getBoundingClientRect().top + window.scrollY;
+  lb.style.height = Math.max(document.documentElement.scrollHeight, top + 1400) + "px";
+  document.getElementById("lwlbIn").style.marginTop = Math.max(0, top - 60) + "px";
+  lb.style.display = "block";
+}
+function closeBig(){ const lb = document.getElementById("lwlb"); if (lb) lb.style.display = "none"; }
+document.addEventListener("click", e => {
+  const t = e.target; if (!t || !t.id) return;
+  if (t.id === "lwlbX" || t.id === "lwlbImg" || t.id === "lwlb" || t.id === "lwlbIn") closeBig();
+  if (t.id === "lwlbDl") downloadPic(bigPic);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeBig(); });
+
 /* ---------- photos (Wikipedia / Wikimedia Commons, credited) ---------- */
 const photoMem = {};
 function wikiPhoto(title, size){
@@ -393,14 +516,19 @@ function wikiPhoto(title, size){
     } catch(e){ return null; }
   })());
 }
-function photoFig(title){
-  const fig = el("figure", { class: "photo", hidden: "" });
+function photoFig(title, name){
+  // the real Wikipedia photo (when one exists) with "See a Realistic AI Image" under it
+  const fig = el("figure", { class: "photo" });
+  const ai = aiArea("A realistic, appetizing, true-to-life food photo of " + (name || title) + ".");
+  ai.addEventListener("click", () => { aiName = name || title; }, true);
+  fig.append(ai);
   wikiPhoto(title).then(p => {
-    if (!p) return fig.remove();
+    if (!p) return;
     const img = el("img", { src: p.src, alt: p.title, loading: "lazy" });
-    img.onerror = () => fig.remove();
-    fig.append(img, el("figcaption", {}, "Photo: ", el("a", { href: p.link, target: "_blank", rel: "noopener", text: "Wikipedia, " + p.title })));
-    fig.hidden = false;
+    const cap = el("figcaption", {}, "Photo: ", el("a", { href: p.link, target: "_blank", rel: "noopener", text: "Wikipedia, " + p.title }));
+    img.onerror = () => { img.remove(); cap.remove(); };
+    img.addEventListener("click", () => openBig(img, null));
+    fig.prepend(img, cap);
   });
   return fig;
 }
@@ -449,7 +577,7 @@ function cooking(on, msg){
   document.body.classList.toggle("cooking", !!on);
   $("#ovenWin").textContent = on ? (msg || "Mr. Paul is cooking up your lesson…") : "Mr. Paul's oven is warm and ready.";
 }
-function loadingEl(msg){ return el("div", { class: "loading" }, el("span", { class: "spin" }), msg); }
+function loadingEl(msg){ return el("div", { class: "loading" }, el("span", { class: "hg hg-sm", "aria-hidden": "true" }), msg); }
 
 /* ---------- views ---------- */
 function homeView(){
@@ -576,7 +704,7 @@ function tasteBox(t){
 }
 function renderCatalog(d, r){
   d.append(el("p", { class: "kicker", text: "Food & Drink Catalog" }), el("h2", { text: r.name }));
-  if (r.wiki) d.append(photoFig(r.wiki));
+  if (r.wiki) d.append(photoFig(r.wiki, r.name));
   const facts = [["Category", r.category], ["Origin", r.origin], ["First made", r.firstMade]].filter(f => f[1]);
   if (facts.length) d.append(el("div", { class: "facts" }, facts.map(([k, v]) => el("div", { class: "fact" }, el("small", { text: k }), el("span", { text: v })))));
   if (r.alcohol) d.append(el("div", { class: "box note", style: "clear:none", text: r.alcohol }));
@@ -628,7 +756,7 @@ function openLesson(stall, topic, stallName){
 function renderLesson(d, r, stall, stallName){
   state.lesson = r;
   d.append(el("p", { class: "kicker", text: stallName }), el("h2", { text: r.title }));
-  if (r.wiki) d.append(photoFig(r.wiki));
+  if (r.wiki) d.append(photoFig(r.wiki, r.title));
   d.append(el("p", { class: "lead", text: r.intro }));
   (r.sections || []).forEach(s => d.append(el("h3", { text: s.heading }), el("p", { text: s.text })));
   if (r.wow) d.append(el("div", { class: "box wow" }, el("b", { class: "t", text: "🤯 Wow...Who Knew?" }), r.wow));
@@ -688,7 +816,7 @@ function openRecipe(dish){
       if (!r.ok) { d.append(el("div", { class: "err", text: r.intro })); return; }
       const wrap = el("div", { class: "recipe" });
       wrap.append(el("p", { class: "kicker", text: "From the Kitchen Shelf" }), el("h2", { text: r.title }));
-      if (r.wiki) wrap.append(photoFig(r.wiki));
+      if (r.wiki) wrap.append(photoFig(r.wiki, r.title));
       wrap.append(el("p", { class: "lead", text: r.intro }), el("div", { class: "meta" }, r.serves ? "🍽️ Serves " + r.serves : "", r.time ? "⏱️ " + r.time : ""),
         el("h3", { text: "Ingredients" }), el("ul", {}, (r.ingredients || []).map(x => el("li", { text: x }))),
         el("h3", { text: "Steps" }), el("ol", {}, (r.steps || []).map(x => el("li", { text: x }))));
